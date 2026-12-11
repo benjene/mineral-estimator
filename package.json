@@ -1,0 +1,31 @@
+{
+  "name": "mineral-estimator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Modal — an interactive web trainer for visual modal mineral abundance estimation in rocks.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "minerals:goldens": "vite-node scripts/minerals-goldens.ts --",
+    "minerals:lib": "node scripts/petrobiblos-vendor.mjs",
+    "sheet:mini": "node scripts/mini-contact-sheet.mjs"
+  },
+  "dependencies": {
+    "petrobiblos": "file:vendor/petrobiblos-0.1.0.tgz",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.0",
+    "vite-node": "^2.1.8",
+    "vitest": "^2.1.8"
+  }
+}

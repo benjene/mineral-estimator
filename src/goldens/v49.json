@@ -1,0 +1,221 @@
+{
+ "version": 49,
+ "samples": [
+  {
+   "level": 1,
+   "seed": 773798113,
+   "label": "1354de57",
+   "pixels": "d721f394"
+  },
+  {
+   "level": 1,
+   "seed": 875032355,
+   "label": "d74898fb",
+   "pixels": "6e1cef3f"
+  },
+  {
+   "level": 1,
+   "seed": 1784980390,
+   "label": "d701a131",
+   "pixels": "952ef2fa"
+  },
+  {
+   "level": 2,
+   "seed": 4015293314,
+   "label": "df12bcf4",
+   "pixels": "a3f3d116"
+  },
+  {
+   "level": 2,
+   "seed": 1227660653,
+   "label": "bb19d2f2",
+   "pixels": "8107b872"
+  },
+  {
+   "level": 2,
+   "seed": 1436045410,
+   "label": "6e900aeb",
+   "pixels": "a496e689"
+  },
+  {
+   "level": 3,
+   "seed": 4211965645,
+   "label": "ef033295",
+   "pixels": "9ff47561"
+  },
+  {
+   "level": 3,
+   "seed": 2449224012,
+   "label": "4c37f822",
+   "pixels": "af0c8fae"
+  },
+  {
+   "level": 3,
+   "seed": 856987728,
+   "label": "d04930af",
+   "pixels": "15ceb4ea"
+  },
+  {
+   "level": 4,
+   "seed": 1268320199,
+   "label": "7f148176",
+   "pixels": "240a8d65"
+  },
+  {
+   "level": 4,
+   "seed": 3815993942,
+   "label": "621a7c1d",
+   "pixels": "166a8455"
+  },
+  {
+   "level": 4,
+   "seed": 3114942151,
+   "label": "416a446c",
+   "pixels": "d88f365c"
+  },
+  {
+   "level": 5,
+   "seed": 4179857188,
+   "label": "cb15c50c",
+   "pixels": "f7116428"
+  },
+  {
+   "level": 5,
+   "seed": 708955720,
+   "label": "10ab70e6",
+   "pixels": "20e1404e"
+  },
+  {
+   "level": 5,
+   "seed": 2518588768,
+   "label": "754c82cb",
+   "pixels": "28dbe8cf"
+  },
+  {
+   "level": 6,
+   "seed": 3078741974,
+   "label": "62ad8ded",
+   "pixels": "7265cfe8"
+  },
+  {
+   "level": 6,
+   "seed": 3065890069,
+   "label": "9a3587af",
+   "pixels": "5b42c405"
+  },
+  {
+   "level": 6,
+   "seed": 4005801071,
+   "label": "49758110",
+   "pixels": "592b6824"
+  },
+  {
+   "level": 7,
+   "seed": 240665886,
+   "label": "b9dd9014",
+   "pixels": "a787f24c"
+  },
+  {
+   "level": 7,
+   "seed": 486000010,
+   "label": "d4894a33",
+   "pixels": "54c02d47"
+  },
+  {
+   "level": 7,
+   "seed": 965872147,
+   "label": "2797af0a",
+   "pixels": "677bef1d"
+  },
+  {
+   "level": 8,
+   "seed": 4242599998,
+   "label": "784722b5",
+   "pixels": "63965407"
+  },
+  {
+   "level": 8,
+   "seed": 2722468720,
+   "label": "9253f5bd",
+   "pixels": "5630f532"
+  },
+  {
+   "level": 8,
+   "seed": 1904316227,
+   "label": "5557c94e",
+   "pixels": "8aada57b"
+  },
+  {
+   "level": 9,
+   "seed": 173780998,
+   "label": "2055da47",
+   "pixels": "d9353206"
+  },
+  {
+   "level": 9,
+   "seed": 2713139933,
+   "label": "ce649acd",
+   "pixels": "76d59f33"
+  },
+  {
+   "level": 9,
+   "seed": 1166541624,
+   "label": "9f2ec885",
+   "pixels": "2f9663d6"
+  },
+  {
+   "level": 10,
+   "seed": 2249365123,
+   "label": "77f9c0d1",
+   "pixels": "b63a0da2"
+  },
+  {
+   "level": 10,
+   "seed": 1319708437,
+   "label": "87f99b6e",
+   "pixels": "eacb4e24"
+  },
+  {
+   "level": 10,
+   "seed": 3464678846,
+   "label": "16c4321a",
+   "pixels": "6ad377c3"
+  },
+  {
+   "level": 11,
+   "seed": 1094941020,
+   "label": "adaf1b88",
+   "pixels": "4120ae23"
+  },
+  {
+   "level": 11,
+   "seed": 1349023283,
+   "label": "1f0b7ed1",
+   "pixels": "4eec1670"
+  },
+  {
+   "level": 11,
+   "seed": 2087274235,
+   "label": "064e2af6",
+   "pixels": "46191a16"
+  },
+  {
+   "level": 12,
+   "seed": 4150317958,
+   "label": "5fe1e8a3",
+   "pixels": "55560abd"
+  },
+  {
+   "level": 12,
+   "seed": 4093537975,
+   "label": "236377fa",
+   "pixels": "97580ab2"
+  },
+  {
+   "level": 12,
+   "seed": 1509106321,
+   "label": "9e167367",
+   "pixels": "bb8f535a"
+  }
+ ]
+}

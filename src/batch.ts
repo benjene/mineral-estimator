@@ -1,0 +1,23 @@
+// Re-export the batch runner and summary utilities from petrobiblos.
+export {
+  batchSeed,
+  BODY_MEAN_MAX,
+  ERROR_KINDS,
+  GAP_FILL_MAX,
+  gapFillShare,
+  groupBy,
+  largestFillsGaps,
+  recordSample,
+  rowVerdict,
+  runBatch,
+  spread,
+  STAGES,
+  summarise,
+  TRACE_P95,
+  type BatchOptions,
+  type ErrorKind,
+  type SampleRecord,
+  type Spread,
+  type Summary,
+  type Tally,
+} from 'petrobiblos';
