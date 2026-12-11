@@ -36,7 +36,7 @@ export function cleanMode(raw: unknown): ScoreMode {
 }
 
 export function freshProgress(mode: ScoreMode = 'field'): Progress {
-  return { version: 1, level: 1, samples: 0, totals: { good: 0, okay: 0, trash: 0 }, mode, bias: { trace: [], minor: [], major: [] }, history: [], setup: DEFAULT_SETUP, flags: [] };
+  return { version: 1, level: 1, samples: 0, totals: { good: 0, okay: 0, poor: 0 }, mode, bias: { trace: [], minor: [], major: [] }, history: [], setup: DEFAULT_SETUP, flags: [] };
 }
 
 /** A fresh record that keeps the settings (scoring mode, level, setup) and the flags. */
@@ -178,11 +178,16 @@ export function loadProgress(): Progress {
     if (p.version !== 1) return freshProgress();
     const mode = cleanMode(p.mode);
     const base = freshProgress(mode);
+    const rawTotals = p.totals as Partial<Record<Verdict | 'trash', number>> | undefined;
     return {
       ...base,
       ...p,
       mode,
-      totals: { ...base.totals, ...p.totals },
+      totals: {
+        good: rawTotals?.good ?? 0,
+        okay: rawTotals?.okay ?? 0,
+        poor: rawTotals?.poor ?? rawTotals?.trash ?? 0,
+      },
       bias: { ...base.bias, ...p.bias },
       history: Array.isArray(p.history) ? p.history : [],
       setup: cleanSetup(p.setup),

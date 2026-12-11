@@ -8,7 +8,7 @@ const SIZE_WORD: Record<SizeClass, string> = { trace: 'small', minor: 'mid-sized
 const VERDICTS = [
   { key: 'good', word: 'Good' },
   { key: 'okay', word: 'Okay' },
-  { key: 'trash', word: 'Trash' },
+  { key: 'poor', word: 'Poor' },
 ] as const;
 
 type Props = {
@@ -28,7 +28,7 @@ export function headline(p: Progress) {
 
 export default function Logbook({ progress, phone, setMode, reset, resetArmed, removeFlag }: Props) {
   const { totals, mode } = progress;
-  const estimates = totals.good + totals.okay + totals.trash;
+  const estimates = totals.good + totals.okay + totals.poor;
   const pct = (v: number) => (estimates ? Math.round((v / estimates) * 100) : 0);
   const head = headline(progress);
 
@@ -121,7 +121,7 @@ export default function Logbook({ progress, phone, setMode, reset, resetArmed, r
           <div className="mt-calib-figs">
             {SIZE_CLASSES.map((c) => {
               const s = biasSummary(progress.bias[c.key]);
-              const tone = !s.enough ? 'mt-muted' : s.direction === 'close' ? 'mt-c-good' : s.factor >= 1.25 || s.factor <= 0.8 ? 'mt-c-trash' : 'mt-c-okay';
+              const tone = !s.enough ? 'mt-muted' : s.direction === 'close' ? 'mt-c-good' : s.factor >= 1.25 || s.factor <= 0.8 ? 'mt-c-poor' : 'mt-c-okay';
               return (
                 <div key={c.key} className="mt-calib-fig">
                   <h3 className="mt-label mt-muted">{c.label}</h3>

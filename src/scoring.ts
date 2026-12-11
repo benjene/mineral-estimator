@@ -1,5 +1,5 @@
 export type ScoreMode = 'field' | 'share' | 'points';
-export type Verdict = 'good' | 'okay' | 'trash';
+export type Verdict = 'good' | 'okay' | 'poor';
 
 export const SCORE_MODES: readonly ScoreMode[] = ['field', 'share', 'points'];
 
@@ -47,7 +47,7 @@ export const round1 = (x: number) => Math.round(x * 10 + 1e-7 * Math.sign(x)) / 
  * Provenance & rationale:
  * - Dennison & Shea (1966), J. Sed. Petrol. 36(1):81–96, Table 6: visual-estimate spread peaks
  *   near 50% and drops symmetrically toward 0% and 100% (~16-point binomial count overall).
- *   Under strict 5%/15% relative bands, study-precision geologists score ~71% trash
+ *   Under strict 5%/15% relative bands, study-precision geologists score ~71% poor
  *   (see docs/minerals-generator/02-scoring-tolerance.md §2).
  * - Terry & Chilingar (1955), J. Sed. Petrol. 25(3):229–234: standard visual percentage chart
  *   increments (1, 2, 3, 5, 7, 10, 15, 20, 25, 30, 40, 50%) plus sub-1% trace resolution.
@@ -59,9 +59,9 @@ export const round1 = (x: number) => Math.round(x * 10 + 1e-7 * Math.sign(x)) / 
  * non-decreasing on [0, 50], then rounded to one decimal via round1().
  *
  * Verified benchmarks (good / okay in percentage points):
- *   0.1% → ±0.1 / ±0.2    (0.5% is trash)
- *   0.5% → ±0.2 / ±0.3    (0.1% and 0.9% are both trash)
- *   0.9% → ±0.2 / ±0.4    (0.5% is borderline okay; 0.1% is trash)
+ *   0.1% → ±0.1 / ±0.2    (0.5% is poor)
+ *   0.5% → ±0.2 / ±0.3    (0.1% and 0.9% are both poor)
+ *   0.9% → ±0.2 / ±0.4    (0.5% is borderline okay; 0.1% is poor)
  *   1.0% → ±0.3 / ±0.5
  *   3.5% → ±0.8 / ±1.7
  *   10%  → ±2.0 / ±4.0    (mirrors 90%)
@@ -156,12 +156,12 @@ export function scoreRow(guess: number, actualRaw: number, mode: ScoreMode): Row
   const errorShare = actual > 0 ? (errorPts / actual) * 100 : errorPts > 0 ? Infinity : 0;
   const tol = tolerance(actual, mode);
   const eps = 1e-9;
-  let verdict: Verdict = errorPts <= tol.good + eps ? 'good' : errorPts <= tol.okay + eps ? 'okay' : 'trash';
+  let verdict: Verdict = errorPts <= tol.good + eps ? 'good' : errorPts <= tol.okay + eps ? 'okay' : 'poor';
   // Every listed mineral is present in the sample: in field mode, guessing 0 when actual > 0
-  // is never 'good', and omitting any mineral >= 0.3% is always 'trash'
+  // is never 'good', and omitting any mineral >= 0.3% is always 'poor'
   // (see docs/minerals-generator/02-scoring-tolerance.md §3.1).
   if (mode === 'field' && guess <= eps && actual > eps) {
-    verdict = actual >= 0.3 - eps ? 'trash' : 'okay';
+    verdict = actual >= 0.3 - eps ? 'poor' : 'okay';
   }
   return { guess, actual, errorPts, errorShare, signed, verdict };
 }
@@ -172,7 +172,7 @@ export const goodsNeeded = (n: number) => Math.ceil(n * 0.75 - 1e-9);
 export type RoundOutcome = {
   good: number;
   okay: number;
-  trash: number;
+  poor: number;
   /** Goods needed to level up (75% of minerals, rounded up). */
   needed: number;
   /** Rule result before clamping to the level range. */
@@ -185,11 +185,11 @@ export function roundOutcome(verdicts: Verdict[], level: number, minLevel = 1, m
   const n = verdicts.length;
   const good = verdicts.filter((v) => v === 'good').length;
   const okay = verdicts.filter((v) => v === 'okay').length;
-  const trash = n - good - okay;
+  const poor = n - good - okay;
   const needed = goodsNeeded(n);
   let delta: -1 | 0 | 1 = 0;
   if (good >= needed) delta = 1;
-  else if (trash >= Math.ceil(n * 0.5 - 1e-9)) delta = -1;
+  else if (poor >= Math.ceil(n * 0.5 - 1e-9)) delta = -1;
   const newLevel = Math.min(maxLevel, Math.max(minLevel, level + delta));
-  return { good, okay, trash, needed, delta, level, newLevel };
+  return { good, okay, poor, needed, delta, level, newLevel };
 }

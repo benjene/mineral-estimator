@@ -11,7 +11,7 @@ import type { Progress } from '../stats';
 import type { SampleView } from '../sampler';
 
 export const fmt = (v: number) => v.toFixed(1);
-const VERDICT_WORD = { good: 'Good', okay: 'Okay', trash: 'Trash' } as const;
+const VERDICT_WORD = { good: 'Good', okay: 'Okay', poor: 'Poor' } as const;
 
 export function modeText(p: Progress) {
   return SCORE_MODE_INFO[p.mode].sheetText;
@@ -41,7 +41,7 @@ export function OutcomeCounts({ o }: { o: RoundOutcome }) {
       <span className="mt-dotsep"> · </span>
       <span className="mt-c-okay">{o.okay} okay</span>
       <span className="mt-dotsep"> · </span>
-      <span className="mt-c-trash">{o.trash} trash</span>
+      <span className="mt-c-poor">{o.poor} poor</span>
     </>
   );
 }

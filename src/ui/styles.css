@@ -16,8 +16,8 @@
   --good-soft: #def0e5;
   --okay: #9a6a12;
   --okay-soft: #f6ebd3;
-  --trash: #b3261e;
-  --trash-soft: #f8dfdc;
+  --poor: #b3261e;
+  --poor-soft: #f8dfdc;
   --band-good: #bfe3cc;
   --band-okay: #f3e2bb;
   --track: #e3e7e2;
@@ -56,8 +56,8 @@
     --good-soft: #15392a;
     --okay: #e3b04f;
     --okay-soft: #3a2d12;
-    --trash: #ff7a6e;
-    --trash-soft: #3f1a17;
+    --poor: #ff7a6e;
+    --poor-soft: #3f1a17;
     --band-good: #23513b;
     --band-okay: #4d3d18;
     --track: #2b3431;
@@ -120,8 +120,8 @@ input {
 .mt-c-okay {
   color: var(--okay);
 }
-.mt-c-trash {
-  color: var(--trash);
+.mt-c-poor {
+  color: var(--poor);
 }
 
 /* Small caps label. */
@@ -275,8 +275,8 @@ h2,
   border-color: transparent;
 }
 .mt-input.is-bad {
-  border-color: var(--trash);
-  background: var(--trash-soft);
+  border-color: var(--poor);
+  background: var(--poor-soft);
 }
 .mt-unit {
   position: absolute;
@@ -293,8 +293,8 @@ h2,
   font-size: 13px;
 }
 .mt-error {
-  color: var(--trash);
-  background: var(--trash-soft);
+  color: var(--poor);
+  background: var(--poor-soft);
   padding: 7px 10px;
   border-radius: 8px;
 }
@@ -922,7 +922,7 @@ kbd {
   border-width: 1px;
 }
 .mt-split.is-thin .mt-split-hatch {
-  background: var(--trash);
+  background: var(--poor);
 }
 .mt-split.is-thin .mt-split-marker {
   top: 50%;
@@ -980,8 +980,8 @@ kbd {
 .mt-track-dot.v-okay {
   background: var(--okay);
 }
-.mt-track-dot.v-trash {
-  background: var(--trash);
+.mt-track-dot.v-poor {
+  background: var(--poor);
 }
 .mt-track-dot.is-unscored {
   background: var(--surface);
@@ -1624,8 +1624,8 @@ kbd {
 .mt-lb-stack .v-okay {
   background: var(--okay);
 }
-.mt-lb-stack .v-trash {
-  background: var(--trash);
+.mt-lb-stack .v-poor {
+  background: var(--poor);
 }
 .mt-lb-legend {
   display: flex;
@@ -1723,7 +1723,7 @@ kbd {
   cursor: pointer;
 }
 .mt-reset.is-armed {
-  color: var(--trash);
+  color: var(--poor);
 }
 
 .mt-calib {
@@ -1800,8 +1800,8 @@ kbd {
 .mt-plot-dot.v-okay {
   fill: var(--okay);
 }
-.mt-plot-dot.v-trash {
-  fill: var(--trash);
+.mt-plot-dot.v-poor {
+  fill: var(--poor);
 }
 .mt-plot-text text {
   font-family: var(--mono);
@@ -2208,7 +2208,7 @@ kbd {
   font-weight: 500;
 }
 .mt-setup-warn {
-  color: var(--trash);
+  color: var(--poor);
   font-size: 13px;
 }
 .mt-setup .mt-label {
@@ -2987,7 +2987,7 @@ kbd {
   font-size: 12px;
 }
 .mt-sb-bad {
-  color: var(--trash);
+  color: var(--poor);
   font-weight: 600;
 }
 .mt-sb-warn {

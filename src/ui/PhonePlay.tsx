@@ -8,7 +8,7 @@ import { challengeSentence, fmt, habitSentence, OutcomeCounts, Swatch } from './
 import type { PlayProps } from './Game';
 import { applyKey, splitLayout } from '../uiLogic';
 
-const VERDICT_WORD = { good: 'Good', okay: 'Okay', trash: 'Trash' } as const;
+const VERDICT_WORD = { good: 'Good', okay: 'Okay', poor: 'Poor' } as const;
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'back'];
 
 function BackspaceIcon() {
@@ -257,7 +257,7 @@ export default function PhonePlay(props: PlayProps) {
               </>
             ) : L.over > 0 ? (
               <>
-                <b className="mt-mono mt-c-trash">{fmt(L.over)}</b> over 100
+                <b className="mt-mono mt-c-poor">{fmt(L.over)}</b> over 100
               </>
             ) : (
               <span className="mt-c-good">adds up to 100</span>

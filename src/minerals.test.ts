@@ -1543,7 +1543,7 @@ describe('scoring', () => {
   it('matches the worked examples', () => {
     expect(scoreRow(3.7, 3.5, 'share').verdict).toBe('good');
     expect(scoreRow(3.7, 3.5, 'points').verdict).toBe('good');
-    expect(scoreRow(8.0, 3.5, 'share').verdict).toBe('trash');
+    expect(scoreRow(8.0, 3.5, 'share').verdict).toBe('poor');
     expect(scoreRow(8.0, 3.5, 'points').verdict).toBe('good');
     expect(scoreRow(3.3, 3.5, 'share').verdict).toBe('good');
     expect(scoreRow(3.8, 3.5, 'share').verdict).not.toBe('good');
@@ -1573,12 +1573,12 @@ describe('scoring', () => {
     expect(goodsNeeded(8)).toBe(6);
   });
 
-  it('levels up at 75% good (rounded up), down at 50% trash', () => {
-    expect(roundOutcome(['good', 'good', 'good', 'trash'], 3)).toMatchObject({ needed: 3, newLevel: 4 });
+  it('levels up at 75% good (rounded up), down at 50% poor', () => {
+    expect(roundOutcome(['good', 'good', 'good', 'poor'], 3)).toMatchObject({ needed: 3, newLevel: 4 });
     expect(roundOutcome(['good', 'good', 'good', 'okay', 'okay'], 3)).toMatchObject({ needed: 4, newLevel: 3 });
-    expect(roundOutcome(['good', 'good', 'good', 'good', 'trash'], 3).newLevel).toBe(4);
-    expect(roundOutcome(['trash', 'trash', 'good', 'okay'], 3).newLevel).toBe(2);
-    expect(roundOutcome(['trash', 'trash', 'good', 'okay'], 1).newLevel).toBe(1);
+    expect(roundOutcome(['good', 'good', 'good', 'good', 'poor'], 3).newLevel).toBe(4);
+    expect(roundOutcome(['poor', 'poor', 'good', 'okay'], 3).newLevel).toBe(2);
+    expect(roundOutcome(['poor', 'poor', 'good', 'okay'], 1).newLevel).toBe(1);
     expect(roundOutcome(['good', 'good', 'good', 'good'], 12).newLevel).toBe(12);
   });
 
@@ -1618,47 +1618,47 @@ describe('scoring', () => {
   });
 
   it('field mode discriminates 0.1 / 0.5 / 0.9% traces, is realistic at 10–50%, and guards 0 guesses', () => {
-    // 0.1% trace: ±0.1 good, ±0.2 okay, 0.5% clearly trash.
+    // 0.1% trace: ±0.1 good, ±0.2 okay, 0.5% clearly poor.
     expect(scoreRow(0.1, 0.1, 'field').verdict).toBe('good');
     expect(scoreRow(0.2, 0.1, 'field').verdict).toBe('good');
     expect(scoreRow(0.3, 0.1, 'field').verdict).toBe('okay');
-    expect(scoreRow(0.5, 0.1, 'field').verdict).toBe('trash');
+    expect(scoreRow(0.5, 0.1, 'field').verdict).toBe('poor');
 
-    // 0.5% trace: ±0.2 good, ±0.3 okay; both 0.1% and 0.9% are trash.
+    // 0.5% trace: ±0.2 good, ±0.3 okay; both 0.1% and 0.9% are poor.
     expect(scoreRow(0.3, 0.5, 'field').verdict).toBe('good');
     expect(scoreRow(0.7, 0.5, 'field').verdict).toBe('good');
     expect(scoreRow(0.2, 0.5, 'field').verdict).toBe('okay');
     expect(scoreRow(0.8, 0.5, 'field').verdict).toBe('okay');
-    expect(scoreRow(0.1, 0.5, 'field').verdict).toBe('trash');
-    expect(scoreRow(0.9, 0.5, 'field').verdict).toBe('trash');
+    expect(scoreRow(0.1, 0.5, 'field').verdict).toBe('poor');
+    expect(scoreRow(0.9, 0.5, 'field').verdict).toBe('poor');
 
-    // 0.9% trace: ±0.2 good, ±0.4 okay (0.5% borderline okay, 0.1% trash).
+    // 0.9% trace: ±0.2 good, ±0.4 okay (0.5% borderline okay, 0.1% poor).
     expect(scoreRow(0.7, 0.9, 'field').verdict).toBe('good');
     expect(scoreRow(1.1, 0.9, 'field').verdict).toBe('good');
     expect(scoreRow(0.5, 0.9, 'field').verdict).toBe('okay');
-    expect(scoreRow(0.4, 0.9, 'field').verdict).toBe('trash');
-    expect(scoreRow(0.1, 0.9, 'field').verdict).toBe('trash');
+    expect(scoreRow(0.4, 0.9, 'field').verdict).toBe('poor');
+    expect(scoreRow(0.1, 0.9, 'field').verdict).toBe('poor');
 
     // Mid-range & host-complement symmetry: 10% and 90% share ±2.0 / ±4.0, 25% ±4.5 / ±8.5, 50% ±5.0 / ±10.0.
     expect(scoreRow(12, 10, 'field').verdict).toBe('good');
     expect(scoreRow(14, 10, 'field').verdict).toBe('okay');
-    expect(scoreRow(14.1, 10, 'field').verdict).toBe('trash');
+    expect(scoreRow(14.1, 10, 'field').verdict).toBe('poor');
     expect(scoreRow(88, 90, 'field').verdict).toBe('good');
     expect(scoreRow(86, 90, 'field').verdict).toBe('okay');
-    expect(scoreRow(85.9, 90, 'field').verdict).toBe('trash');
+    expect(scoreRow(85.9, 90, 'field').verdict).toBe('poor');
     expect(scoreRow(29.5, 25, 'field').verdict).toBe('good');
     expect(scoreRow(33.5, 25, 'field').verdict).toBe('okay');
-    expect(scoreRow(33.6, 25, 'field').verdict).toBe('trash');
+    expect(scoreRow(33.6, 25, 'field').verdict).toBe('poor');
     expect(scoreRow(55, 50, 'field').verdict).toBe('good');
     expect(scoreRow(60, 50, 'field').verdict).toBe('okay');
-    expect(scoreRow(60.1, 50, 'field').verdict).toBe('trash');
+    expect(scoreRow(60.1, 50, 'field').verdict).toBe('poor');
 
-    // Guessing 0 when actual > 0 is never good, and is trash for actual >= 0.3%.
+    // Guessing 0 when actual > 0 is never good, and is poor for actual >= 0.3%.
     expect(scoreRow(0, 0.1, 'field').verdict).toBe('okay');
     expect(scoreRow(0, 0.2, 'field').verdict).toBe('okay');
-    expect(scoreRow(0, 0.3, 'field').verdict).toBe('trash');
-    expect(scoreRow(0, 0.5, 'field').verdict).toBe('trash');
-    expect(scoreRow(0, 10, 'field').verdict).toBe('trash');
+    expect(scoreRow(0, 0.3, 'field').verdict).toBe('poor');
+    expect(scoreRow(0, 0.5, 'field').verdict).toBe('poor');
+    expect(scoreRow(0, 10, 'field').verdict).toBe('poor');
     expect(scoreRow(0, 0, 'field').verdict).toBe('good');
   });
 });

@@ -29,7 +29,7 @@ export default function SplitStrip({ values, colors, minerals, thin, empty }: Pr
   const status = L.total === 0 ? null : under ? (
     <b className="mt-c-okay">{fmt(L.remaining)} left</b>
   ) : isOver ? (
-    <b className="mt-c-trash">{fmt(L.over)} over</b>
+    <b className="mt-c-poor">{fmt(L.over)} over</b>
   ) : (
     <b className="mt-c-good">adds up</b>
   );
@@ -86,7 +86,7 @@ export default function SplitStrip({ values, colors, minerals, thin, empty }: Pr
           </span>
         ))}
         {isOver && L.over >= 4 && (
-          <span className="mt-c-trash is-end" style={{ left: '100%', transform: 'translateX(-100%)' }}>
+          <span className="mt-c-poor is-end" style={{ left: '100%', transform: 'translateX(-100%)' }}>
             {Math.round(L.total * 10) / 10}
           </span>
         )}
