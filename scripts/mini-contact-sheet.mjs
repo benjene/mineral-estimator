@@ -1,5 +1,5 @@
 // Generates a compact 12-specimen (4 x 3) contact sheet showcasing the petrobiblos
-// rock-physics and microstructure synthesis engine behind Modal.
+// rock-physics and microstructure synthesis engine behind Mineral Estimator.
 //
 //   npm run sheet:mini
 //
@@ -200,7 +200,7 @@ const RENDER_SCALE = 2;
 const root = fileURLToPath(new URL('..', import.meta.url));
 const out = resolve(join(root, 'docs', 'screenshots', 'mini-contact-sheet.png'));
 mkdirSync(join(root, 'docs', 'screenshots'), { recursive: true });
-const work = mkdtempSync(join(tmpdir(), 'modal-mini-sheet-'));
+const work = mkdtempSync(join(tmpdir(), 'mineral-est-mini-sheet-'));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 const t0 = performance.now();
@@ -274,7 +274,7 @@ footer{border-top:1.5px solid #d8d3c8;height:52px;padding-top:14px;font-size:12p
 </style>
 <header>
   <h1>Petrobiblos Engine — 12 Rock Microstructure Demos</h1>
-  <p>Representative specimens synthesized deterministically by the underlying rock-physics engine powering Modal (23 textures, 15 geological suites, exact pixel-counted modal truth).</p>
+  <p>Representative specimens synthesized deterministically by the underlying rock-physics engine powering Mineral Estimator (23 textures, 15 geological suites, exact pixel-counted truth).</p>
   <div class="pill">gen-v${GEN_VERSION}  ·  12 / 23 textures  ·  94-mineral catalogue</div>
 </header>
 <div class="grid">${cards.join('')}</div>

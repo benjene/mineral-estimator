@@ -103,7 +103,7 @@ export default function Debug() {
       <header className="mt-top">
         <div className="mt-brand">
           <div>
-            <h1>Modal · generator debug</h1>
+            <h1>Mineral Estimator · generator debug</h1>
             <p className="mt-sub">Not part of the game. Tune textures and colors by seed and level.</p>
           </div>
         </div>

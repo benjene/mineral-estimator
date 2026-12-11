@@ -1128,24 +1128,28 @@ kbd {
 .mt-ptop {
   flex: none;
   height: 44px;
-  padding: 0 16px;
+  padding: 0 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px;
 }
 .mt-ptop-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
+  min-width: 0;
 }
 .mt-ptop .mt-wordmark {
-  font-size: 17px;
+  font-size: 13.5px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 .mt-ptop-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  flex-shrink: 0;
   min-width: 0;
   font-size: 13px;
   white-space: nowrap;

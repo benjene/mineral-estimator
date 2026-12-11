@@ -6,7 +6,7 @@ import { ALL_TYPES, poolOf, presetByKey, setupSummary, type Setup } from '../set
 /** Rocky, waving: five limbs and three-fingered hands behind a faceted rock carapace. */
 export function Logo({ size }: { size: number }) {
   return (
-    <a className="mt-logo" href="./" title="Modal — Mineral Estimator" aria-label="Modal home">
+    <a className="mt-logo" href="./" title="Mineral Estimator" aria-label="Mineral Estimator home">
       <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">
         <g fill="none" stroke="var(--logo-a)" strokeLinecap="round" strokeLinejoin="round">
           <path d="M11 15 5.4 14.4 4.6 8.2M21 13.5l5.6-1.9.8-6M11.5 18l-5 4-.5 6M20.5 18l5 4 .5 6M16.4 20v8" strokeWidth="3.6" />
@@ -104,7 +104,7 @@ export default function Header({ setup, applySetup, weakTrace, logbook, toggleLo
     <header className="mt-head">
       <div className="mt-head-left">
         <Logo size={28} />
-        <span className="mt-wordmark">Modal</span>
+        <span className="mt-wordmark">Mineral Estimator</span>
         <span className="mt-head-level">
           <SetupTrigger setup={setup} applySetup={applySetup} weakTrace={weakTrace} phone={false} />
         </span>
@@ -126,7 +126,7 @@ export function PhoneTop({ setup, applySetup, weakTrace, logbook, toggleLogbook 
     <header className="mt-ptop">
       <div className="mt-ptop-brand">
         <Logo size={24} />
-        <span className="mt-wordmark">Modal</span>
+        <span className="mt-wordmark">Mineral Estimator</span>
       </div>
       <div className="mt-ptop-right">
         <SetupTrigger setup={setup} applySetup={applySetup} weakTrace={weakTrace} phone />

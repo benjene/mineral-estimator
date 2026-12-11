@@ -1,18 +1,18 @@
-# Modal — Mineral Abundance Estimator
+# Mineral Estimator
 
-An interactive, client-side visual estimation trainer for exploration core logging, field geology, and petrography. Specimens are synthesized procedurally from seed by the **Petrobiblos** rock-physics engine (`gen-v49`), providing exact pixel-counted modal ground truth across **23 rock textures**, **15 geological suites**, and **51 minerals** (plus 9 lithic clast types, backed by a 94-mineral catalogue).
+An interactive, client-side visual estimation trainer for exploration core logging, field geology, and petrography. Specimens are synthesized procedurally from seed by the **Petrobiblos** rock-physics engine (`gen-v49`), providing exact pixel-counted ground truth across **23 rock textures**, **15 geological suites**, and **51 minerals** (plus 9 lithic clast types, backed by a 94-mineral catalogue).
 
-> **Repository scope:** This public repository contains the **Modal** web application (React, TypeScript, Web Worker harness, Dennison & Shea tolerance scoring, calibration logbook, and test suite). The underlying procedural rock-physics engine (`petrobiblos`) is maintained in a separate private repository and is not bundled here.
+> **Repository scope:** This public repository contains the **Mineral Estimator** web application (React, TypeScript, Web Worker harness, Dennison & Shea tolerance scoring, calibration logbook, and test suite). The underlying procedural rock-physics engine (`petrobiblos`) is maintained in a separate private repository and is not bundled here.
 
-![Modal desktop gameplay showing garnet porphyroblastic schist and live estimate sheet](docs/screenshots/01-gameplay-desktop.png)
+![Mineral Estimator desktop gameplay showing garnet porphyroblastic schist and live estimate sheet](docs/screenshots/01-gameplay-desktop.png)
 
 ---
 
 ## Why It Exists
 
-Geologists routinely estimate modal mineral percentages by eye during drill-core logging and outcrop mapping—especially economically critical trace sulfides (`<5%` pyrite, chalcopyrite, arsenopyrite, sphalerite) and alteration minerals. Classic stereological experiments (Dennison & Shea, 1966) show that human observers systematically overestimate trace phases while tracking major phases closely.
+Geologists routinely estimate mineral percentages by eye during drill-core logging and outcrop mapping—especially economically critical trace sulfides (`<5%` pyrite, chalcopyrite, arsenopyrite, sphalerite) and alteration minerals. Classic stereological experiments (Dennison & Shea, 1966) show that human observers systematically overestimate trace phases while tracking major phases closely.
 
-**Modal** replaces static black-and-white visual comparison charts with realistic, deterministically synthesized rocks where every grain, vein, pore, and foliation domain is tracked at the pixel level (Delesse principle). After submitting an estimate, you can highlight any mineral directly on the specimen to compare your visual impression against its exact areal share, and track systematic under- or over-estimation across sessions in the Calibration Logbook.
+**Mineral Estimator** replaces static black-and-white visual comparison charts with realistic, deterministically synthesized rocks where every grain, vein, pore, and foliation domain is tracked at the pixel level (Delesse principle). After submitting an estimate, you can highlight any mineral directly on the specimen to compare your visual impression against its exact areal share, and track systematic under- or over-estimation across sessions in the Calibration Logbook.
 
 ![Post-check reveal with exact pixel-counted Garnet mask overlay and error tracks](docs/screenshots/02-reveal-scoring.png)
 
@@ -20,11 +20,11 @@ Geologists routinely estimate modal mineral percentages by eye during drill-core
 
 ## The Physics Engine Behind It
 
-Every specimen in Modal is synthesized from scratch with zero raster textures or image libraries. Below is a 12-specimen mini contact sheet rendered directly from the **Petrobiblos** engine (`npm run sheet:mini`), illustrating a cross-section of its underlying microstructure, stereology, and rendering models:
+Every specimen in Mineral Estimator is synthesized from scratch with zero raster textures or image libraries. Below is a 12-specimen mini contact sheet rendered directly from the **Petrobiblos** engine (`npm run sheet:mini`), illustrating a cross-section of its underlying microstructure, stereology, and rendering models:
 
 ![Twelve representative rock microstructure demos synthesized by the Petrobiblos engine](docs/screenshots/mini-contact-sheet.png)
 
-| # | Specimen | Class | Underlying Microstructure / Physics Model | Modal Ground Truth (Top Phases) |
+| # | Specimen | Class | Underlying Microstructure / Physics Model | Ground Truth (Top Phases) |
 | :- | :--- | :--- | :--- | :--- |
 | 1 | **Seriate Quartz Syenite** | Igneous | Laguerre tessellation with log-linear crystal size distribution (Marsh 1988; Bourne et al. 2020) | K-feldspar 65% · Quartz 16% · Biotite 11% |
 | 2 | **Quartz Porphyry** | Igneous | Random 2D sections of 3D crystal habits & glomerocryst clustering (Morgan & Jerram 2006; Jerram et al. 2003) | Quartz 86% · Hornblende 6% · K-feldspar 4% |
@@ -57,10 +57,10 @@ Every submitted estimate is logged locally (`localStorage`, zero telemetry) and 
 
 ### Field-Ready Mobile UI
 
-On narrow viewports, Modal switches to a single-hand mobile layout with quick mineral-chip switching, a custom decimal keypad, live remainder tracking, and the full post-check pixel-mask highlighter.
+On narrow viewports, Mineral Estimator switches to a single-hand mobile layout with quick mineral-chip switching, a custom decimal keypad, live remainder tracking, and the full post-check pixel-mask highlighter.
 
 <p align="center">
-  <img src="docs/screenshots/05-mobile-play.png" alt="Mobile view of Modal with fine-grained volcanic rock, chalcopyrite specks, and decimal keypad" width="340">
+  <img src="docs/screenshots/05-mobile-play.png" alt="Mobile view of Mineral Estimator with fine-grained volcanic rock, chalcopyrite specks, and decimal keypad" width="340">
 </p>
 
 ---
@@ -70,7 +70,7 @@ On narrow viewports, Modal switches to a single-hand mobile layout with quick mi
 - **100% Client-Side, Zero Backend:** Built with **React 18**, **TypeScript 5.6**, and **Vite 5**.
 - **Non-Blocking Web Worker Pipeline (`src/worker.ts`):** All procedural rock synthesis, surface shading, and thumbnail rendering execute off the main thread, with automatic background prefetching of the next specimen so transitions feel instantaneous.
 - **Deterministic Shareable Sample IDs (`src/setup.ts`):** Every rock carries a compact URL-safe ID (e.g. `?sample=v49s-1WPEDFM-A5046530`) encoding generator version, 32-bit seed, texture, geological suite, overprints, and challenge parameters—opening the link reproduces the identical rock pixel-for-pixel on any device.
-- **Automated Verification (`src/*.test.ts`):** `144` Vitest tests across `src/catalogue.test.ts` and `src/minerals.test.ts` validating `gen-v49` golden determinism hashes (`src/goldens/v49.json`), modal area conservation (`sum === 100.0%`), OKLab lookalike perceptual bounds, tolerance scoring math, setup pool invariants, and UI state logic.
+- **Automated Verification (`src/*.test.ts`):** `144` Vitest tests across `src/catalogue.test.ts` and `src/minerals.test.ts` validating `gen-v49` golden determinism hashes (`src/goldens/v49.json`), area conservation (`sum === 100.0%`), OKLab lookalike perceptual bounds, tolerance scoring math, setup pool invariants, and UI state logic.
 
 ---
 
